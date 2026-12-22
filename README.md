@@ -51,7 +51,7 @@ npm start dist   # Build lokal ansehen
 
 Der Build bündelt das Spiel in eine verkleinerte `game.js` ohne Entwickler-Schalter und legt die PHP-API mit frisch erzeugten Spieldaten (`api/gamedata.json`) dazu.
 
-**Im Portal games.dobital.com:** `php bin/import-game.php slop-ball ../slop-ball/dist` im Portal-Verzeichnis. Das Spiel ist dort eingetragen, aber noch nicht veröffentlicht (`games/slop-ball/game.php`, `'published' => false`).
+**Im Portal games.dobital.com:** `php bin/import-game.php slop-ball ../slop-ball/dist` im Portal-Verzeichnis. Das Spiel ist dort eingetragen (`games/slop-ball/game.php`) und startet in der Stufe für Tester; für alle freigeschaltet wird es in der Verwaltung unter „Spiele“.
 
 **Allein auf einem Webspace** (PHP ab 7.4 mit PDO-MySQL):
 
