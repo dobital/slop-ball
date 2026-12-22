@@ -1,0 +1,37 @@
+# Test the online leaderboard locally (MariaDB + PHP/Apache), for development only (from Starbugs):
+#   node tools/gamedata.mjs && docker compose -f tools/docker-compose.yml up -d --build
+#   npm run test:api -- --url=http://localhost:8080
+#   npm run smoke -- --url=http://localhost:8080 --online --speed=3
+#   docker compose -f tools/docker-compose.yml down -v
+# The project itself is served (development version with api/); without api/config.php the credentials come
+# from the environment variables. SP_TIME_SCALE compensates for the sped-up game (--speed=3).
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: slopball
+      MARIADB_USER: slopball
+      MARIADB_PASSWORD: slopball
+    healthcheck:
+      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+      interval: 3s
+      retries: 30
+  web:
+    build:
+      context: docker
+      dockerfile: php.Dockerfile
+    ports:
+      - '8080:80'
+    volumes:
+      - ..:/var/www/html:ro
+    environment:
+      SP_DSN: mysql:host=db;dbname=slopball;charset=utf8mb4
+      SP_DB_USER: slopball
+      SP_DB_PASS: slopball
+      SP_SALT: test
+      SP_TIME_SCALE: ${SP_TIME_SCALE:-3}
+      SP_RUNS_PER_HOUR: ${SP_RUNS_PER_HOUR:-30}
+    depends_on:
+      db:
+        condition: service_healthy

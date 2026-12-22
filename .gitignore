@@ -1,0 +1,8 @@
+node_modules/
+dist/
+test-output/
+test-output-portrait/
+test-output-pad/
+api/config.php
+api/gamedata.json
+tests/fixtures/validate-cases.json

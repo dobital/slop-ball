@@ -1,0 +1,26 @@
+{
+  "name": "slop-ball",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Slop-Ball – Flippern auf drei Tischen: Käfer, Kristalle und ein schwarzes Loch (Browser-Spiel mit Phaser 3)",
+  "scripts": {
+    "postinstall": "node tools/vendor.mjs",
+    "start": "node tools/server.mjs",
+    "build": "node tools/build.mjs",
+    "check": "node tools/check.mjs",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "test:php": "node tools/gamedata.mjs && node tests/fixtures/cases.mjs && php tests/php/validate_test.php",
+    "test:api": "node tests/api.mjs",
+    "smoke": "node tests/smoke.mjs",
+    "sim": "node tools/sim.mjs",
+    "icons": "node tools/icons.mjs"
+  },
+  "dependencies": {
+    "phaser": "3.80.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0"
+  }
+}

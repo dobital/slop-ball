@@ -1,0 +1,4 @@
+# Only the endpoints can be fetched – not the configuration, libraries, game data or schema.
+<FilesMatch "^(config\.php|config\.sample\.php|gamedata\.json|schema\.sql)$">
+  Require all denied
+</FilesMatch>
