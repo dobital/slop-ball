@@ -37,6 +37,7 @@ async function call(file, body, tries = 1) {
 
 export const Online = {
   run: null, // id of the running game at the server
+  player: null, // name of the player logged in to the portal when the game started, otherwise null
   failed: null, // 'offline' or the server's rejection reason
   best: null, // highest online score (for the record display)
   queue: Promise.resolve(),
@@ -58,14 +59,17 @@ export const Online = {
   // portal with a completed level (self-tests only with &online)
   start(level = 1) {
     this.run = null;
+    this.player = null;
     this.failed = null;
     if (disabled()) {
       this.failed = 'offline';
       return;
     }
     this.queue = call('start.php', level > 1 ? { level } : {}).then((r) => {
-      if (r.ok && typeof r.run === 'string') this.run = r.run;
-      else this.failed = r.error ?? 'offline';
+      if (r.ok && typeof r.run === 'string') {
+        this.run = r.run;
+        this.player = typeof r.player === 'string' && r.player ? r.player : null;
+      } else this.failed = r.error ?? 'offline';
     });
   },
 

@@ -1,5 +1,6 @@
 // Result and name entry for the leaderboard (from Starbugs). Online the result is sent to the server (which
-// checks it); locally the browser also keeps its own list – without a server only that one. Name by keyboard,
+// checks it); locally the browser also keeps its own list – without a server only that one. Players logged in
+// to the portal go in under their name; everyone else enters one: by keyboard,
 // with a controller as on an arcade machine, on touch devices in an input field.
 import { CSS, PAL, FLAGS, TOUCH, PORTRAIT, SCREEN } from '../config.js';
 import { createNameInput } from '../nameinput.js';
@@ -68,8 +69,12 @@ export class GameOverScene extends Phaser.Scene {
     // into one of the local lists. (failed is null as long as the server isn't considered unreachable.)
     const online = Online.failed === null;
     const local = !this.later && (qualifies(this.scores, this.score) || qualifies(this.day, this.score));
-    if (this.score > 0 && (online || local)) this.askName();
-    else this.showTables(this.scores, this.day);
+    // Logged in to the portal: the result goes in under the player's name, nobody needs to type it
+    const player = Online.player ?? this.registry.get('member')?.name ?? null;
+    if (this.score > 0 && (online || local)) {
+      if (player) this.commit(player);
+      else this.askName();
+    } else this.showTables(this.scores, this.day);
   }
 
   // Victory: sparks in all colours rain down
